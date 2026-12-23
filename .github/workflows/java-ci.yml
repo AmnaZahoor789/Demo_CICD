@@ -1,0 +1,28 @@
+cat > .github/workflows/java-ci.yml <<'EOF'
+name: Java CI Pipeline
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+
+      - name: Compile Java Code
+        run: javac -d out src/cicd_demo/Main.java
+
+      - name: Run Java Program
+        run: java -cp out cicd_demo.Main
+EOF
